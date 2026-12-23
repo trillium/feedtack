@@ -54,6 +54,10 @@ pnpm test -- --coverage # run with coverage report
 
 Releases are managed via `release-it` with conventional-changelog. Only maintainers cut releases.
 
+Merging to `main` publishes nothing. To release, run the **Release** workflow on `main` (Actions tab, or `gh workflow run release.yml`). It runs the CI checks, bumps the version, updates `CHANGELOG.md`, pushes the release commit and tag, and publishes to npm.
+
+The workflow needs an `NPM_TOKEN` repository secret that can publish `feedtack`.
+
 ## Reporting issues
 
 Open an issue on GitHub with a minimal reproduction. Include the feedtack version, your adapter, and what you expected vs. what happened.
